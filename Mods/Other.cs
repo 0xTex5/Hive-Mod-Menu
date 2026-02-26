@@ -5,7 +5,6 @@ using UnityEngine;
 namespace StupidTemplate.Mods
 {
     internal class Other
-
     {
 
     }
