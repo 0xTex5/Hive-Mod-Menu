@@ -1,8 +1,8 @@
 using BepInEx;
 using GorillaLocomotion;
 using HarmonyLib;
-using StupidTemplate.Classes;
-using StupidTemplate.Notifications;
+using HMM.Classes;
+using HMM.Notifications;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,25 +10,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.XR;
-using static StupidTemplate.Menu.Buttons;
-using static StupidTemplate.Settings;
+using static HMM.HarmonyPatches;
+using static HMM.Menu.Buttons;
+using static HMM.Menu.Settings;
 
-/*
- * Hello, current and future developers!
- * This is ii's Stupid Template, a base mod menu template for Gorilla Tag.
- * 
- * Comments are placed around the code showing you how certain classes work, such as the settings, buttons, and notifications.
- * 
- * If you need help with the template, you may join my Discord server: https://discord.gg/iidk
- * It's full of talented developers that can show you the way and how things work.
- * 
- * If you want to support my, check out my Patreon: https://patreon.com/iiDk
- * Any support is appreciated, and it helps me make more free content for you all!
- * 
- * Thank you, and enjoy the template!
- */
 
-namespace StupidTemplate.Menu
+namespace HMM.Menu
 {
     [HarmonyPatch(typeof(GTPlayer), "LateUpdate")]
     public class Main : MonoBehaviour
@@ -36,15 +23,15 @@ namespace StupidTemplate.Menu
         // Constant
         public static void Prefix()
         {
-            // Initialize Menu
+            // Initialize Menu 
             try
             {
-                bool toOpen = (!rightHanded && ControllerInputPoller.instance.leftControllerSecondaryButton) || (rightHanded && ControllerInputPoller.instance.rightControllerSecondaryButton);
+                bool toOpen = !rightHanded && ControllerInputPoller.instance.leftControllerSecondaryButton && ControllerInputPoller.instance.leftControllerPrimaryButton || rightHanded && ControllerInputPoller.instance.rightControllerSecondaryButton && ControllerInputPoller.instance.rightControllerPrimaryButton;
                 bool keyboardOpen = UnityInput.Current.GetKey(keyboardButton);
 
                 if (menu == null)
                 {
-                    if (toOpen || keyboardOpen)
+                    if ((toOpen || keyboardOpen) && inModdedRoom)
                     {
                         CreateMenu();
                         RecenterMenu(rightHanded, keyboardOpen);
@@ -61,7 +48,8 @@ namespace StupidTemplate.Menu
                         GameObject.Find("Shoulder Camera").transform.Find("CM vcam1").gameObject.SetActive(true);
 
                         Rigidbody comp = menu.AddComponent(typeof(Rigidbody)) as Rigidbody;
-                        comp.linearVelocity = (rightHanded ? GTPlayer.Instance.LeftHand.velocityTracker : GTPlayer.Instance.RightHand.velocityTracker).GetAverageVelocity(true, 0);
+                        comp.useGravity = false;
+                        comp.linearVelocity = -(rightHanded ? GTPlayer.Instance.LeftHand.velocityTracker : GTPlayer.Instance.RightHand.velocityTracker).GetAverageVelocity(true, 0) + Vector3.up * 4f;
 
                         Destroy(menu, 2f);
                         menu = null;
@@ -423,7 +411,7 @@ namespace StupidTemplate.Menu
                     bg.GetComponent<Renderer>().material.color = new Color32((byte)(realcolor.r * 50), (byte)(realcolor.g * 50), (byte)(realcolor.b * 50), 255);
                     Destroy(bg, 0.05f);
                     menu.transform.parent = TPC.transform;
-                    menu.transform.position = TPC.transform.position + (TPC.transform.forward * 0.5f) + (TPC.transform.up * -0.02f);
+                    menu.transform.position = TPC.transform.position + TPC.transform.forward * 0.5f + TPC.transform.up * -0.02f;
                     menu.transform.rotation = TPC.transform.rotation * Quaternion.Euler(-90f, 90f, 0f);
 
                     if (reference != null)
@@ -460,7 +448,7 @@ namespace StupidTemplate.Menu
 
         public static void Toggle(string buttonText)
         {
-            int lastPage = ((buttons[currentCategory].Length + buttonsPerPage - 1) / buttonsPerPage) - 1;
+            int lastPage = (buttons[currentCategory].Length + buttonsPerPage - 1) / buttonsPerPage - 1;
             if (buttonText == "PreviousPage")
             {
                 pageNumber--;

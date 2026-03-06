@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace StupidTemplate.Classes
+namespace HMM.Classes
 {
     public class ButtonInfo
     {

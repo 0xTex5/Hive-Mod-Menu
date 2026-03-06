@@ -1,9 +1,10 @@
-﻿using StupidTemplate.Classes;
-using StupidTemplate.Mods;
-using static StupidTemplate.Menu.Main;
-using static StupidTemplate.Settings;
+﻿using HMM.Classes;
+using UnityEngine;
+using static HMM.Menu.Main;
+using static HMM.Menu.Settings;
 
-namespace StupidTemplate.Menu
+
+namespace HMM.Menu
 {
     public class Buttons
     {
@@ -22,20 +23,33 @@ namespace StupidTemplate.Menu
          *  new ButtonInfo { buttonText = "Gunlib Fix", method =() => currentCategory = 0, isTogglable = true, toolTip = "Fixes issue With IItemp Gunlib not disabling", enabled = true },
          */
 
+        public static void Disconnect()
+        {
+            Object.Destroy(menu);
+            menu = null;
+
+            Object.Destroy(reference);
+            reference = null;
+            NetworkSystem.Instance.ReturnToSinglePlayer();
+        }
+
         public static ButtonInfo[][] buttons = new ButtonInfo[][]
         {
             new ButtonInfo[] { // Main Mods [0]
                 new ButtonInfo { buttonText = "Settings", method =() => currentCategory = 1, isTogglable = false, toolTip = "Opens the main settings page for the menu."},
-                new ButtonInfo { buttonText = "BetterSpeedBoost™", method =() => Movement.SpeedBoost(), toolTip = "Speed Boost, but BETTER. Press Right Trigger to increase speed by 1, press Left Trigger to decrease speed by 1."},
-                new ButtonInfo { buttonText = "Mega Invis Platform", method =() => Movement.Platforms(), toolTip = "Spawns a giant invisible platform at your arm level with either grip."},
-                new ButtonInfo { buttonText = "BetterFly™", method =() => Movement.Fly(), toolTip = "The BEST fly. Combines hand fly with noclip fly. Press A to activate"},
-                new ButtonInfo { buttonText = "Yet Another Teleport Gun", method =() => Movement.TeleportGun(), toolTip = "Yet Another Teleport Gun. Activate with grip, teleport with trigger."},
+                new ButtonInfo { buttonText = "BetterSpeedBoost™", method =() => Mods.Movement.SpeedBoost(), toolTip = "Speed Boost, but BETTER. Press A + Right Grip to increase speed by 1, press A + Left Grip to decrease speed by 1."},
+                new ButtonInfo { buttonText = "Mega Invis Platform", method =() => Mods.Movement.Platforms(), toolTip = "Spawns a giant invisible platform at your arm level with right grip."},
+                new ButtonInfo { buttonText = "BetterFly™", method =() => Mods.Movement.Fly(), toolTip = "The BEST fly. Combines hand fly with noclip fly. Press A to activate, change fly speed in settings"},
+                new ButtonInfo { buttonText = "Yet Another Teleport Gun", method =() => Mods.Movement.TeleportGun(), toolTip = "Yet Another Teleport Gun. (extremely bad) Activate with X + Right Grip, teleport with Right Trigger."},
+                new ButtonInfo { buttonText = "One Punch Man", method =() => Mods.Movement.OnePunchMan(), toolTip = "Everybody is One Punch Man. If someone punches/tags you, you're dead. Run."},
+                new ButtonInfo { buttonText = "Random Gravity", method =() => Mods.Movement.RandomGravity(), toolTip = "You have a random gravity amount set every frame."},
             },
 
             new ButtonInfo[] { // Settings [1]
                 new ButtonInfo { buttonText = "Return to Main", method =() => currentCategory = 0, isTogglable = false, toolTip = "Returns to the main page of the menu."},
                 new ButtonInfo { buttonText = "Right Hand", enableMethod =() => rightHanded = true, disableMethod =() => rightHanded = false, toolTip = "Puts the menu on your right hand."},
                 new ButtonInfo { buttonText = "Notifications", enableMethod =() => disableNotifications = false, disableMethod =() => disableNotifications = true, enabled = !disableNotifications, toolTip = "Toggles the notifications."},
+                new ButtonInfo { buttonText = "Clear Notifications", method =() => Notifications.NotifiLib.ClearAllNotifications(), isTogglable = false},
                 new ButtonInfo { buttonText = "FPS Counter", enableMethod =() => fpsCounter = true, disableMethod =() => fpsCounter = false, enabled = fpsCounter, toolTip = "Toggles the FPS counter."},
                 new ButtonInfo { buttonText = "Disconnect Button", enableMethod =() => disconnectButton = true, disableMethod =() => disconnectButton = false, enabled = disconnectButton, toolTip = "Toggles the disconnect button."},
                 new ButtonInfo { buttonText = "Change Fly Speed", overlapText = "Change Fly Speed [Normal]", method =() => Mods.Settings.Movement.ChangeFlySpeed(), isTogglable = false, toolTip = "Changes the speed of the fly mod."},

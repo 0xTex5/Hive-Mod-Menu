@@ -1,11 +1,11 @@
-﻿using StupidTemplate.Menu;
+﻿using HMM.Menu;
 using System;
 using System.Linq;
 using UnityEngine;
 
-namespace StupidTemplate.Classes
+namespace HMM.Classes
 {
-    
+
     public class ExtGradient
     {
         private int colorRotate = 0;
@@ -20,12 +20,13 @@ namespace StupidTemplate.Classes
         public Color GetColor(int index)
         {
             if (rainbow)
-                return Color.HSVToRGB((Time.time + (index / 8)) % 1f, 1f, 1f);
+                return Color.HSVToRGB((Time.time + index / 8) % 1f, 1f, 1f);
 
             if (pastelRainbow)
-                return Color.HSVToRGB((Time.time + (index / 8)), 0.3f, 1f);
+                return Color.HSVToRGB(Time.time + index / 8, 0.3f, 1f);
 
-            if (epileptic) {
+            if (epileptic)
+            {
                 Color[] colorsArr = { Color.red, Color.green, Color.blue };
                 Color selectedColor = colorsArr[colorRotate];
                 colorRotate = (colorRotate + 1) % colors.Length;
@@ -114,7 +115,7 @@ namespace StupidTemplate.Classes
         }
 
         public Color GetCurrentColor(float offset = 0f) =>
-            GetColorTime((offset + (Time.time * Settings.gradientSpeed)) % 1f);
+            GetColorTime((offset + Time.time * Settings.gradientSpeed) % 1f);
 
         public bool IsFlat() =>
             !rainbow && !pastelRainbow && !epileptic && !copyRigColor &&

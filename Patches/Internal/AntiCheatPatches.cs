@@ -1,7 +1,7 @@
 using HarmonyLib;
 using UnityEngine;
 
-namespace StupidTemplate.Patches.Internal
+namespace HMM.Patches.Internal
 {
     public class AntiCheatPatches
     {

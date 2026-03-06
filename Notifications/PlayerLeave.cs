@@ -1,10 +1,9 @@
 ﻿using HarmonyLib;
 using Photon.Pun;
 using Photon.Realtime;
-using StupidTemplate.Notifications;
 using UnityEngine;
 
-namespace StupidTemplate.Patches
+namespace HMM.Notifications
 {
     [HarmonyPatch(typeof(MonoBehaviourPunCallbacks), "OnPlayerLeftRoom")]
     public class LeavePatch : MonoBehaviour

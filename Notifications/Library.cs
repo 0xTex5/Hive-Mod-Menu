@@ -3,9 +3,9 @@ using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
-using static StupidTemplate.Settings;
+using static HMM.Menu.Settings;
 
-namespace StupidTemplate.Notifications
+namespace HMM.Notifications
 {
     [BepInPlugin("org.gorillatag.lars.notifications2", "NotificationLibrary", "1.0.5")]
     public class NotifiLib : BaseUnityPlugin
@@ -17,76 +17,76 @@ namespace StupidTemplate.Notifications
 
         private void Init()
         {
-            this.MainCamera = GameObject.Find("Main Camera");
-            this.HUDObj = new GameObject();
-            this.HUDObj2 = new GameObject();
-            this.HUDObj2.name = "NOTIFICATIONLIB_HUD_OBJ";
-            this.HUDObj.name = "NOTIFICATIONLIB_HUD_OBJ";
-            this.HUDObj.AddComponent<Canvas>();
-            this.HUDObj.AddComponent<CanvasScaler>();
-            this.HUDObj.AddComponent<GraphicRaycaster>();
-            this.HUDObj.GetComponent<Canvas>().enabled = true;
-            this.HUDObj.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
-            this.HUDObj.GetComponent<Canvas>().worldCamera = this.MainCamera.GetComponent<Camera>();
-            this.HUDObj.GetComponent<RectTransform>().sizeDelta = new Vector2(5f, 5f);
-            this.HUDObj.GetComponent<RectTransform>().position = new Vector3(this.MainCamera.transform.position.x, this.MainCamera.transform.position.y, this.MainCamera.transform.position.z);
-            this.HUDObj2.transform.position = new Vector3(this.MainCamera.transform.position.x, this.MainCamera.transform.position.y, this.MainCamera.transform.position.z - 4.6f);
-            this.HUDObj.transform.parent = this.HUDObj2.transform;
-            this.HUDObj.GetComponent<RectTransform>().localPosition = new Vector3(0f, 0f, 1.6f);
-            Vector3 eulerAngles = this.HUDObj.GetComponent<RectTransform>().rotation.eulerAngles;
+            MainCamera = GameObject.Find("Main Camera");
+            HUDObj = new GameObject();
+            HUDObj2 = new GameObject();
+            HUDObj2.name = "NOTIFICATIONLIB_HUD_OBJ";
+            HUDObj.name = "NOTIFICATIONLIB_HUD_OBJ";
+            HUDObj.AddComponent<Canvas>();
+            HUDObj.AddComponent<CanvasScaler>();
+            HUDObj.AddComponent<GraphicRaycaster>();
+            HUDObj.GetComponent<Canvas>().enabled = true;
+            HUDObj.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            HUDObj.GetComponent<Canvas>().worldCamera = MainCamera.GetComponent<Camera>();
+            HUDObj.GetComponent<RectTransform>().sizeDelta = new Vector2(5f, 5f);
+            HUDObj.GetComponent<RectTransform>().position = new Vector3(MainCamera.transform.position.x, MainCamera.transform.position.y, MainCamera.transform.position.z);
+            HUDObj2.transform.position = new Vector3(MainCamera.transform.position.x, MainCamera.transform.position.y, MainCamera.transform.position.z - 4.6f);
+            HUDObj.transform.parent = HUDObj2.transform;
+            HUDObj.GetComponent<RectTransform>().localPosition = new Vector3(0f, 0f, 1.6f);
+            Vector3 eulerAngles = HUDObj.GetComponent<RectTransform>().rotation.eulerAngles;
             eulerAngles.y = -270f;
-            this.HUDObj.transform.localScale = new Vector3(1f, 1f, 1f);
-            this.HUDObj.GetComponent<RectTransform>().rotation = Quaternion.Euler(eulerAngles);
-            this.Testtext = new GameObject
+            HUDObj.transform.localScale = new Vector3(1f, 1f, 1f);
+            HUDObj.GetComponent<RectTransform>().rotation = Quaternion.Euler(eulerAngles);
+            Testtext = new GameObject
             {
                 transform =
                 {
-                    parent = this.HUDObj.transform
+                    parent = HUDObj.transform
                 }
             }.AddComponent<Text>();
-            this.Testtext.text = "";
-            this.Testtext.fontSize = 30;
-            this.Testtext.font = currentFont;
-            this.Testtext.rectTransform.sizeDelta = new Vector2(450f, 210f);
-            this.Testtext.alignment = TextAnchor.LowerLeft;
-            this.Testtext.rectTransform.localScale = new Vector3(0.00333333333f, 0.00333333333f, 0.33333333f);
-            this.Testtext.rectTransform.localPosition = new Vector3(-1f, -1f, -0.5f);
-            this.Testtext.material = this.AlertText;
-            NotifiText = this.Testtext;
+            Testtext.text = "";
+            Testtext.fontSize = 30;
+            Testtext.font = currentFont;
+            Testtext.rectTransform.sizeDelta = new Vector2(450f, 210f);
+            Testtext.alignment = TextAnchor.LowerLeft;
+            Testtext.rectTransform.localScale = new Vector3(0.00333333333f, 0.00333333333f, 0.33333333f);
+            Testtext.rectTransform.localPosition = new Vector3(-1f, -1f, -0.5f);
+            Testtext.material = AlertText;
+            NotifiText = Testtext;
         }
 
         private void FixedUpdate()
         {
-            bool flag = !this.HasInit && GameObject.Find("Main Camera") != null;
+            bool flag = !HasInit && GameObject.Find("Main Camera") != null;
             if (flag)
             {
-                this.Init();
-                this.HasInit = true;
+                Init();
+                HasInit = true;
             }
-            this.HUDObj2.transform.position = new Vector3(this.MainCamera.transform.position.x, this.MainCamera.transform.position.y, this.MainCamera.transform.position.z);
-            this.HUDObj2.transform.rotation = this.MainCamera.transform.rotation;
-            if (this.Testtext.text != "")
+            HUDObj2.transform.position = new Vector3(MainCamera.transform.position.x, MainCamera.transform.position.y, MainCamera.transform.position.z);
+            HUDObj2.transform.rotation = MainCamera.transform.rotation;
+            if (Testtext.text != "")
             {
-                this.NotificationDecayTimeCounter++;
-                if (this.NotificationDecayTimeCounter > this.NotificationDecayTime)
+                NotificationDecayTimeCounter++;
+                if (NotificationDecayTimeCounter > NotificationDecayTime)
                 {
-                    this.Notifilines = null;
-                    this.newtext = "";
-                    this.NotificationDecayTimeCounter = 0;
-                    this.Notifilines = Enumerable.ToArray(Enumerable.Skip(this.Testtext.text.Split(Environment.NewLine.ToCharArray()), 1));
-                    foreach (string text in this.Notifilines)
+                    Notifilines = null;
+                    newtext = "";
+                    NotificationDecayTimeCounter = 0;
+                    Notifilines = Testtext.text.Split(Environment.NewLine.ToCharArray()).Skip(1).ToArray();
+                    foreach (string text in Notifilines)
                     {
                         if (text != "")
                         {
-                            this.newtext = this.newtext + text + "\n";
+                            newtext = newtext + text + "\n";
                         }
                     }
-                    this.Testtext.text = this.newtext;
+                    Testtext.text = newtext;
                 }
             }
             else
             {
-                this.NotificationDecayTimeCounter = 0;
+                NotificationDecayTimeCounter = 0;
             }
         }
 
@@ -123,7 +123,7 @@ namespace StupidTemplate.Notifications
         public static void ClearPastNotifications(int amount)
         {
             string text = "";
-            foreach (string text2 in Enumerable.ToArray(Enumerable.Skip(NotifiText.text.Split(Environment.NewLine.ToCharArray()), amount)))
+            foreach (string text2 in NotifiText.text.Split(Environment.NewLine.ToCharArray()).Skip(amount).ToArray())
             {
                 if (text2 != "")
                 {

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections;
-using UnityEngine;
-
-namespace StupidTemplate.Mods
+﻿namespace HMM.Mods
 {
     internal class Other
     {

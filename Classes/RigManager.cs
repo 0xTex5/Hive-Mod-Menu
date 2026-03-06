@@ -3,7 +3,7 @@ using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine;
 
-namespace StupidTemplate.Classes
+namespace HMM.Classes
 {
     public class RigManager
     {

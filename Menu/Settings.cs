@@ -1,7 +1,7 @@
-﻿using StupidTemplate.Classes;
+﻿using HMM.Classes;
 using UnityEngine;
 
-namespace StupidTemplate
+namespace HMM.Menu
 {
     public class Settings
     {
@@ -30,10 +30,10 @@ namespace StupidTemplate
          *   Font.CreateDynamicFontFromOSFont("Comic Sans MS", 24)
          */
 
-        public static ExtGradient backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(Color.red, Color.blue) };
+        public static ExtGradient backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(Color.honeydew, Color.yellow) };
         public static ExtGradient[] buttonColors = new ExtGradient[]
         {
-            new ExtGradient { colors = ExtGradient.GetSimpleGradient(Color.green, Color.blue) }, // Disabled
+            new ExtGradient { colors = ExtGradient.GetSimpleGradient(Color.yellowGreen, Color.yellow) }, // Disabled
             new ExtGradient { copyRigColor = true } // Enabled
         };
         public static Color[] textColors = new Color[]
@@ -51,7 +51,7 @@ namespace StupidTemplate
         public static bool rightHanded;
         public static bool disableNotifications;
 
-        public static KeyCode keyboardButton = KeyCode.Q;
+        public static KeyCode keyboardButton = KeyCode.H;
 
         public static Vector3 menuSize = new Vector3(0.1f, 1f, 1f); // Depth, width, height
         public static int buttonsPerPage = 8;

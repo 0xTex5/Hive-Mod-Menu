@@ -1,6 +1,6 @@
-﻿using static StupidTemplate.Menu.Main;
+﻿using static HMM.Menu.Main;
 
-namespace StupidTemplate.Mods.Settings
+namespace HMM.Mods.Settings
 {
     public class Movement
     {

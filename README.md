@@ -1,22 +1,62 @@
-# ii's Stupid Template
-ii's Stupid Template is a mod menu template for Gorilla Tag with custom categories and the maximum amount of customization possible. This template is meant for more advanced users, so if you're a new menu creator, this could be difficult for you.
+# Hive Mod Menu (HMM)
+Hive Mod Menu (or HMM) is a legal mod menu for the game Gorilla Tag on PC.
 
-I have modified this template to be more user-friendly and easier to understand, but it still requires some knowledge of C# and Unity(recomended). If you're new to modding or programming, It can be difficult to understand
+It has various *wacky* mods for your enjoyment.
 
-## Do I need permission to use this?
-No, this template is free and public for anyone to use. You are welcome to utilize it for your projects, modify it to suit your needs, and share it with others. We believe in a collaborative and open community where resources are accessible to all.
+//TODO: Put image/icon here of the mod menu
 
----
+Hive Mod Menu is a legal mod menu.
+
+This mod menu will only work in modded lobbies.
+
+I do ***NOT*** condone using this mod menu to harrass, bully, or do any malicious things in any server.
+
+Doing so ***WILL*** get you banned.
+
+
+# Mods
+
+### BetterSpeedBoost™
+
+Speed Boost, but BETTER. Press Right Grip to increase speed by 1, press Left Grip to decrease speed by 1.
+
+### Mega Invis Platform
+
+Spawns a giant invisible platform at your arm level with either grip.
+
+### BetterFly™
+
+The BEST fly. Combines hand fly with noclip fly. Press A to activate
+
+### Yet Another Teleport Gun
+
+Yet Another Teleport Gun. (extremely bad) Activate with grip, teleport with trigger.
+
+### One Punch Man
+
+Everybody is One Punch Man. If someone punches/tags you, you're dead. Run.
+
+### Random Gravity
+
+You have a random gravity amount set every frame.
+
 
 # Installation
+For regular users who just want to use the mod:
+- Download [MonkeModManager](https://github.com/NgbatzYT/MonkeModManager)
+- Check off the BepInEx box, and click Install/Update
+- Download [GorillaLibrary](https://github.com/GorillaTagModdingHub/GorillaLibrary)
+- Drag the .dll into your plugins folder
+- Download the [latest release of HMM](https://github.com/placeholder/placeholder/releases/latest)
+- Drag the .dll into your plugins folder
 
-- Download the source code from [here](https://github.com/Pugsluv3r/Better.Stupid.Template/releases/tag/1.0.0)
+# How to Use
+
+To use, simply press and hold both buttons on the left controller at the same time.
+If you chose the right handed setting, press and hold both buttons on the right controller instead.
+
+
+For developers:
+- Clone the source code `git clone https://github.com/placeholder/placeholder.git`
 - Change your `<GamePath>` (Gorilla Tag directory) in `Directory.Build.props` if required
-- Change the menu name in `PluginInfo.cs`
-- Edit the menu visuals in `Menu/Settings.cs`
-- Add buttons in `Menu/Buttons.cs`
 - Build with `Ctrl` + `Shift` + `B`, it will get put in your plugins folder automatically
-
-
-
-# happy modding!

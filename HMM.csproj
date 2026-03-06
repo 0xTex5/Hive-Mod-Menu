@@ -103,6 +103,9 @@
     <Reference Include="geometry3Sharp">
       <HintPath>$(GameAssemblyPath)\geometry3Sharp.dll</HintPath>
     </Reference>
+    <Reference Include="GorillaLibrary">
+      <HintPath>$(PluginsPath)\GorillaLibrary.dll</HintPath>
+    </Reference>
     <Reference Include="GT_CustomMapSupportRuntime">
       <HintPath>$(GameAssemblyPath)\GT_CustomMapSupportRuntime.dll</HintPath>
     </Reference>
