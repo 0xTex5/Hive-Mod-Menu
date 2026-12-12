@@ -554,4 +554,8 @@
       <HintPath>$(GameAssemblyPath)\ZString.dll</HintPath>
     </Reference>
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Images\" />
+  </ItemGroup>
 </Project>

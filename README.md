@@ -39,11 +39,11 @@ Credits to @heycanihavethis for some code, and @Pugsluv3r's fork of @iiDk-the-ac
 - Check off the BepInEx box, and click Install/Update
 - Download [GorillaLibrary](https://github.com/GorillaTagModdingHub/GorillaLibrary)
 - Drag the .dll into your plugins folder
-- Download the [latest release of HMM](https://github.com/placeholder/placeholder/releases/latest)
+- Download the [latest release of HMM](https://github.com/0xTex5/Hive-Mod-Menu/releases)
 - Drag the .dll into your plugins folder
 
 #### For developers:
-- Clone the source code `git clone https://github.com/placeholder/placeholder.git`
+- Clone the source code `git clone https://github.com/0xTex5/Hive-Mod-Menu.git`
 - Change your `<GamePath>` (Gorilla Tag directory) in `Directory.Build.props` if required
 - Build with `Ctrl` + `Shift` + `B`, it will get put in your plugins folder automatically
 
