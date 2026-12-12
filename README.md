@@ -16,29 +16,19 @@ Doing so ***WILL*** get you banned.
 
 # Mods
 
-### BetterSpeedBoost™
+`BetterSpeedBoost™`: Speed Boost, but BETTER. Press Right Grip to increase speed by 1, press Left Grip to decrease speed by 1.
 
-Speed Boost, but BETTER. Press Right Grip to increase speed by 1, press Left Grip to decrease speed by 1.
+`Mega Invis Platform`: Spawns a giant invisible platform at your arm level with either grip.
 
-### Mega Invis Platform
+`BetterFly™`: The BEST fly. Combines hand fly with noclip fly. Press A to activate
 
-Spawns a giant invisible platform at your arm level with either grip.
+`Yet Another Teleport Gun`: Yet Another Teleport Gun. (extremely bad) Activate with grip, teleport with trigger.
 
-### BetterFly™
+`One Punch Man`: Everybody is One Punch Man. If someone punches/tags you, you're dead. Run.
 
-The BEST fly. Combines hand fly with noclip fly. Press A to activate
+`Random Gravity`: You have a random gravity amount set every frame.
 
-### Yet Another Teleport Gun
-
-Yet Another Teleport Gun. (extremely bad) Activate with grip, teleport with trigger.
-
-### One Punch Man
-
-Everybody is One Punch Man. If someone punches/tags you, you're dead. Run.
-
-### Random Gravity
-
-You have a random gravity amount set every frame.
+### More mods are coming in the future!
 
 
 # Installation
@@ -52,7 +42,7 @@ For regular users who just want to use the mod:
 
 # How to Use
 
-To use, simply press and hold both buttons on the left controller at the same time.
+To use, simply join a modded lobby, and press and hold both buttons on the left controller at the same time.
 If you chose the right handed setting, press and hold both buttons on the right controller instead.
 
 
