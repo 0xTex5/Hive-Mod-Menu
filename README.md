@@ -13,6 +13,8 @@ I do ***NOT*** condone using this mod menu to harrass, bully, or do any maliciou
 
 Doing so ***WILL*** get you banned.
 
+Credits to @heycanihavethis for some code, and @Pugsluv3r's fork of @iiDk-the-actual's Better Stupid Template.
+
 
 # Mods
 
@@ -40,13 +42,14 @@ For regular users who just want to use the mod:
 - Download the [latest release of HMM](https://github.com/placeholder/placeholder/releases/latest)
 - Drag the .dll into your plugins folder
 
+#### For developers:
+- Clone the source code `git clone https://github.com/placeholder/placeholder.git`
+- Change your `<GamePath>` (Gorilla Tag directory) in `Directory.Build.props` if required
+- Build with `Ctrl` + `Shift` + `B`, it will get put in your plugins folder automatically
+
 # How to Use
 
 To use, simply join a modded lobby, and press and hold both buttons on the left controller at the same time.
 If you chose the right handed setting, press and hold both buttons on the right controller instead.
 
 
-For developers:
-- Clone the source code `git clone https://github.com/placeholder/placeholder.git`
-- Change your `<GamePath>` (Gorilla Tag directory) in `Directory.Build.props` if required
-- Build with `Ctrl` + `Shift` + `B`, it will get put in your plugins folder automatically
