@@ -34,7 +34,7 @@ Credits to @heycanihavethis for some code, and @Pugsluv3r's fork of @iiDk-the-ac
 
 
 # Installation
-For regular users who just want to use the mod:
+### For regular users who just want to use the mod:
 - Download [MonkeModManager](https://github.com/NgbatzYT/MonkeModManager)
 - Check off the BepInEx box, and click Install/Update
 - Download [GorillaLibrary](https://github.com/GorillaTagModdingHub/GorillaLibrary)
