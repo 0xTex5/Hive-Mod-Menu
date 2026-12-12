@@ -2,7 +2,7 @@
 
 namespace HMM.Mods.Settings
 {
-    public class Movement
+    public class MovementSettings
     {
         public static int flySpeedIndex = 2;
         public static float flySpeed = 15f;

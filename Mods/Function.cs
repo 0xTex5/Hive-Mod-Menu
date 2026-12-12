@@ -11,7 +11,7 @@ using static HMM.Menu.Main;
 
 namespace HMM.Mods
 {
-    public class Movement
+    public class Function
     {
         private static int PlatformLayer => LayerMask.NameToLayer("BuilderProp");
         private static readonly HashSet<string> clipOwners = new HashSet<string>();
@@ -61,7 +61,7 @@ namespace HMM.Mods
         {
             if (ControllerInputPoller.instance.rightControllerPrimaryButton && inModdedRoom)
             {
-                GorillaTagger.Instance.rigidbody.linearVelocity = ControllerUtilities.GetTrueRightHand().forward * Settings.Movement.flySpeed;
+                GorillaTagger.Instance.rigidbody.linearVelocity = ControllerUtilities.GetTrueRightHand().forward * Settings.MovementSettings.flySpeed;
                 if (!noclip)
                 {
                     noclip = true;

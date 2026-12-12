@@ -37,12 +37,12 @@ namespace HMM.Menu
         {
             new ButtonInfo[] { // Main Mods [0]
                 new ButtonInfo { buttonText = "Settings", method =() => currentCategory = 1, isTogglable = false, toolTip = "Opens the main settings page for the menu."},
-                new ButtonInfo { buttonText = "BetterSpeedBoost™", method =() => Mods.Movement.SpeedBoost(), toolTip = "Speed Boost, but BETTER. Press A + Right Grip to increase speed by 1, press A + Left Grip to decrease speed by 1."},
-                new ButtonInfo { buttonText = "Mega Invis Platform", method =() => Mods.Movement.Platforms(), toolTip = "Spawns a giant invisible platform at your arm level with right grip."},
-                new ButtonInfo { buttonText = "BetterFly™", method =() => Mods.Movement.Fly(), toolTip = "The BEST fly. Combines hand fly with noclip fly. Press A to activate, change fly speed in settings"},
-                new ButtonInfo { buttonText = "Yet Another Teleport Gun", method =() => Mods.Movement.TeleportGun(), toolTip = "Yet Another Teleport Gun. (extremely bad) Activate with X + Right Grip, teleport with Right Trigger."},
-                new ButtonInfo { buttonText = "One Punch Man", method =() => Mods.Movement.OnePunchMan(), toolTip = "Everybody is One Punch Man. If someone punches/tags you, you're dead. Run."},
-                new ButtonInfo { buttonText = "Random Gravity", method =() => Mods.Movement.RandomGravity(), toolTip = "You have a random gravity amount set every frame."},
+                new ButtonInfo { buttonText = "BetterSpeedBoost™", method =() => Mods.Function.SpeedBoost(), toolTip = "Speed Boost, but BETTER. Press A + Right Grip to increase speed by 1, press A + Left Grip to decrease speed by 1."},
+                new ButtonInfo { buttonText = "Mega Invis Platform", method =() => Mods.Function.Platforms(), toolTip = "Spawns a giant invisible platform at your arm level with right grip."},
+                new ButtonInfo { buttonText = "BetterFly™", method =() => Mods.Function.Fly(), toolTip = "The BEST fly. Combines hand fly with noclip fly. Press A to activate, change fly speed in settings"},
+                new ButtonInfo { buttonText = "Yet Another Teleport Gun", method =() => Mods.Function.TeleportGun(), toolTip = "Yet Another Teleport Gun. (extremely bad) Activate with X + Right Grip, teleport with Right Trigger."},
+                new ButtonInfo { buttonText = "One Punch Man", method =() => Mods.Function.OnePunchMan(), toolTip = "Everybody is One Punch Man. If someone punches/tags you, you're dead. Run."},
+                new ButtonInfo { buttonText = "Random Gravity", method =() => Mods.Function.RandomGravity(), toolTip = "You have a random gravity amount set every frame."},
             },
 
             new ButtonInfo[] { // Settings [1]
@@ -52,7 +52,7 @@ namespace HMM.Menu
                 new ButtonInfo { buttonText = "Clear Notifications", method =() => Notifications.NotifiLib.ClearAllNotifications(), isTogglable = false},
                 new ButtonInfo { buttonText = "FPS Counter", enableMethod =() => fpsCounter = true, disableMethod =() => fpsCounter = false, enabled = fpsCounter, toolTip = "Toggles the FPS counter."},
                 new ButtonInfo { buttonText = "Disconnect Button", enableMethod =() => disconnectButton = true, disableMethod =() => disconnectButton = false, enabled = disconnectButton, toolTip = "Toggles the disconnect button."},
-                new ButtonInfo { buttonText = "Change Fly Speed", overlapText = "Change Fly Speed [Normal]", method =() => Mods.Settings.Movement.ChangeFlySpeed(), isTogglable = false, toolTip = "Changes the speed of the fly mod."},
+                new ButtonInfo { buttonText = "Change Fly Speed", overlapText = "Change Fly Speed [Normal]", method =() => Mods.Settings.MovementSettings.ChangeFlySpeed(), isTogglable = false, toolTip = "Changes the speed of the fly mod."},
             },
 
             new ButtonInfo[] { // Hidden [2]
