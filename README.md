@@ -18,15 +18,15 @@ Credits to @heycanihavethis for some code, and @Pugsluv3r's fork of @iiDk-the-ac
 
 # Mods
 
-`BetterSpeedBoost™`: Speed Boost, but BETTER. Press Right Grip to increase speed by 1, press Left Grip to decrease speed by 1.
+`BetterSpeedBoostâ„¢`: Speed Boost, but BETTER. Press Right Grip to increase speed by 1, press Left Grip to decrease speed by 1.
 
 `Mega Invis Platform`: Spawns a giant invisible platform at your arm level with either grip.
 
-`BetterFly™`: The BEST fly. Combines hand fly with noclip fly. Press A to activate
+`BetterFlyâ„¢`: The BEST fly. Combines hand fly with noclip fly. Press A to activate
 
 `Yet Another Teleport Gun`: Yet Another Teleport Gun. (extremely bad) Activate with grip, teleport with trigger.
 
-`One Punch Man`: Everybody is One Punch Man. If someone punches/tags you, you're dead. Run.
+`One Punch Man`: Everybody is One Punch Man. If someone punches/tags you, the game quits. Run.
 
 `Random Gravity`: You have a random gravity amount set every frame.
 
