@@ -4,6 +4,7 @@ Hive Mod Menu (or HMM) is a legal mod menu for the game Gorilla Tag on PC.
 It has various *wacky* mods for your enjoyment.
 
 <img src="Images/Hive.jpg" width="500">
+<img src="Images/Menu.jpg" width="500">
 
 Hive Mod Menu is a legal mod menu.
 

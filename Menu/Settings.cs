@@ -47,7 +47,6 @@ namespace HMM.Menu
         public static Font currentFont = Font.CreateDynamicFontFromOSFont("Comic Sans MS", 24);
 
         public static bool fpsCounter = true;
-        public static bool disconnectButton = true;
         public static bool rightHanded;
         public static bool disableNotifications;
 

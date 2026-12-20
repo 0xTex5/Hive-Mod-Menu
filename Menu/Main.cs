@@ -197,47 +197,6 @@ namespace HMM.Menu
                 component2.rotation = Quaternion.Euler(new Vector3(180f, 90f, 90f));
             }
 
-            // Buttons
-            // Disconnect
-            if (disconnectButton)
-            {
-                GameObject disconnectbutton = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                if (!UnityInput.Current.GetKey(keyboardButton))
-                    disconnectbutton.layer = 2;
-                Destroy(disconnectbutton.GetComponent<Rigidbody>());
-                disconnectbutton.GetComponent<BoxCollider>().isTrigger = true;
-                disconnectbutton.transform.parent = menu.transform;
-                disconnectbutton.transform.rotation = Quaternion.identity;
-                disconnectbutton.transform.localScale = new Vector3(0.09f, 0.9f, 0.08f);
-                disconnectbutton.transform.localPosition = new Vector3(0.56f, 0f, 0.6f);
-                disconnectbutton.GetComponent<Renderer>().material.color = buttonColors[0].colors[0].color;
-                disconnectbutton.AddComponent<Classes.Button>().relatedText = "Disconnect";
-
-                colorChanger = disconnectbutton.AddComponent<ColorChanger>();
-                colorChanger.colors = buttonColors[0];
-
-                Text discontext = new GameObject
-                {
-                    transform =
-                            {
-                                parent = canvasObject.transform
-                            }
-                }.AddComponent<Text>();
-                discontext.text = "Disconnect";
-                discontext.font = currentFont;
-                discontext.fontSize = 1;
-                discontext.color = textColors[0];
-                discontext.alignment = TextAnchor.MiddleCenter;
-                discontext.resizeTextForBestFit = true;
-                discontext.resizeTextMinSize = 0;
-
-                RectTransform rectt = discontext.GetComponent<RectTransform>();
-                rectt.localPosition = Vector3.zero;
-                rectt.sizeDelta = new Vector2(0.2f, 0.03f);
-                rectt.localPosition = new Vector3(0.064f, 0f, 0.23f);
-                rectt.rotation = Quaternion.Euler(new Vector3(180f, 90f, 90f));
-            }
-
             // Page Buttons
             GameObject gameObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
             if (!UnityInput.Current.GetKey(keyboardButton))
